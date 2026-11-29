@@ -10,6 +10,7 @@ import { showProjectDetailsPage, showNewProjectForm, processNewProjectForm, proj
 import { showCategoryDetailsPage } from './controllers/categories.js';
 import { showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm } from './controllers/organizations.js';
 import { showNewCategoryForm, processNewCategoryForm, categoryValidation, showAssignCategoriesForm, processAssignCategoriesForm , showEditCategoryForm, processEditCategoryForm } from './controllers/categories.js';
+import { showUserRegistrationForm, processUserRegistrationForm } from './controllers/users.js';
 
 const router = express.Router();
 
@@ -64,4 +65,8 @@ router.post('/edit-project/:id', processEditProjectForm);
 
 // Route to handle the edit project form submission
 router.post('/edit-project/:id', projectValidation, processEditProjectForm);
+
+// User registration routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
 export default router;
