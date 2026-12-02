@@ -61,7 +61,7 @@ router.post('/assign-categories/:projectId', processAssignCategoriesForm);
 
 // Route to display the edit project form
 router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
-router.post('/edit-project/:id', requireRole('admin'), processEditProjectForm);
+router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
 
 // Route to handle the edit project form submission
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);

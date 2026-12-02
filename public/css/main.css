@@ -210,6 +210,12 @@ footer p {
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    
+}
+.form-group2 div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 }
 .form-group label {
     display: block;
