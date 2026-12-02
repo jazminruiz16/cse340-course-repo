@@ -5,14 +5,13 @@
             <%= title %>
         </h1>
 
-        <p>Here are our service users categories:</p>
+
         <ul>
 
             <% users.forEach(user=> { %>
                 <li><strong>
-                        <%= user.user_id }) %>
-                            : <%= user.name %> 
-                    </strong>:( <%= user.email %>, <%= user.role_name %>, <%= user.role_description%> )
+                        <%= user.name %>: 
+                    </strong>Email: <%= user.email %> <br> Role: <%= user.role_name %>(<%= user.role_description%> )
                 </li>
                 <% }); %>
 
