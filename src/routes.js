@@ -10,7 +10,7 @@ import { showProjectDetailsPage, showNewProjectForm, processNewProjectForm, proj
 import { showCategoryDetailsPage } from './controllers/categories.js';
 import { showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm } from './controllers/organizations.js';
 import { showNewCategoryForm, processNewCategoryForm, categoryValidation, showAssignCategoriesForm, processAssignCategoriesForm , showEditCategoryForm, processEditCategoryForm } from './controllers/categories.js';
-import { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout } from './controllers/users.js';
+import { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, showUsersListPage } from './controllers/users.js';
 
 const router = express.Router();
 
@@ -74,4 +74,10 @@ router.post('/register', processUserRegistrationForm);
 router.get('/login', showLoginForm);
 router.post('/login', processLoginForm);
 router.get('/logout', processLogout);
+
+// Protected dashboard route
+router.get('/dashboard', requireLogin, showDashboard);
+
+// Protected dashboard route
+router.get('/users-list', requireLogin, showUsersListPage);
 export default router;

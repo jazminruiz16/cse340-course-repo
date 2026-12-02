@@ -58,4 +58,18 @@ const authenticateUser = async (email, password) => {
     return user;
     
 }
-export { createUser, authenticateUser };
+
+const getAllUsers = async () => {
+    const query = `
+        SELECT user.user_id, user.name, user.email, role.role_name, role.role_description
+        FROM public.user
+        INNER JOIN public.role
+        ON public.user.role_id = public.role.role_id;
+
+    `;
+
+    const result = await db.query(query);
+
+    return result.rows;
+}
+export { createUser, authenticateUser, getAllUsers };
